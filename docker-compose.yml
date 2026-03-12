@@ -1,0 +1,14 @@
+version: "3.8"
+services:
+  app:
+    build:
+      context: .
+      # no build args for secrets
+    ports:
+      - "3000:80"
+    env_file:
+      - .env
+    environment:
+      - SUPABASE_URL
+      - SUPABASE_ANON_KEY
+    restart: unless-stopped
